@@ -8,35 +8,34 @@ This page acts as a one-stop syntax reference for Legend users. The standard lib
 5. [Control Structures](#control-structures)
 
 ## Data Types
-There are 7 basic types:
+There are six basic types:
 
-| Type   | Name | Examples |
-| ------ | ---- | -------- |
-| `bool` | Boolean  | `true` and `false` |
-| `func` | Function | (see [Function Calls](#function-calls) below) |
-| `int`  | Integer  | 5, -10, 0 |
-| `null` | Null     | `null` |
-| `real` | Real     | (not yet implemented) |
-| `str`  | String   | 'hello there', 'x', '' |
-| `type` | Type     | `bool`, `int`, etc. |
+| Type | Description | Examples |
+| ---- | ----------- | -------- |
+| `Boolean`  | True and false | `true` and `false` |
+| `Function` | Functions | (see [Function Calls](#function-calls) below) |
+| `Integer`  | Integer numbers | 5, -10, 0 |
+| `Real`     | Real numbers | 2.3, -10.0, 0.0 |
+| `String`   | Text | 'hello there', 'x', '' |
+| `Type`     | Data types | `Boolean`, `Function`, etc. |
 
 Two other built-in types that come in handy include:
 
 | Type   | Examples |
 | ------ | -------- |
-| `list`  | `list(1, 2, 3)` |
-| `range` | `range(0, 10)`, `0 to 10` |
+| `List`  | `List(1, 2, 3)` |
+| `Range` | `Range(0, 10)`, `0 to 10` |
 
-Many useful types are planned for future updates.
+You can also use the special value `null`, which does not belong to any other type. You can use `null` to represent the absence of a value.
 
 ### User-Defined Types
 User-defined types are currently limited to basic containers, like C-style structs. Type checking and custom methods will eventually be implemented. For now, the following is possible:
 
 ```
-person = type(name, age)
-Person1 = person('Alice', 23)
-Person2 = person('Bob', 36)
-Person1.name.show()  # prints Alice
+Person = Type(name, age)
+person1 = Person('Alice', 23)
+person2 = Person('Bob', 36)
+person1.name.show()  # prints Alice
 ```
 
 ## Variables
@@ -48,16 +47,14 @@ my_var = 'Hello, world!'
 
 A variable name can be any combination of letters, digits, and underscores, except for a handful of special keywords<sup>1</sup>. There are no enforced capitalization rules, but the convention is:
 
-* `snake_case` for simple values<sup>2</sup>, functions, and types.
-* `PascalCase` for aggregate values and data structures.
+* `PascalCase` for types (e.g. `Integer`, `String`)
+* `snake_case` for everything else
 
 <sup>1 </sup>**Keywords:** There are 10 universal keywords that cannot be used as variable names:
 
 * `else`, `elsif`, `end`, `false`, `for`, `if`, `null`, `repeat,` `true`, and `while`
 
-More keywords may be added in the future. Note that there exist other keywords, called context keywords, that are used in certain situations but do not restrict possible variable names.
-
-<sup>2 </sup>**Simple values:** Built-in "simple values" include numeric types, booleans, strings, and ranges. When creating one's own types, the programmer may decide which convention to apply.
+More keywords may be added in the future. Note that there are other keywords, called context keywords, that can be used in certain situations but do not restrict possible variable names.
 
 ## Operations
 Listed from highest to lowest precedence:
@@ -89,12 +86,12 @@ You can invoke a method of an object using the following three syntaxes:
 | `target method` | Unary operator | Equivalent to `target.method()`. Only works with 0-parameter methods. |
 | `target method arg` | Binary operator | Equivalent to `target.method(arg)`. Only works with 1-parameter methods. |
 
-The last two formats for method calls allow you to create custom operators for user-defined data types. For example, if we create a `matrix` type and define a method `times(other: matrix)`, we can write the following snippet to multiply two matrices:
+The last two formats for method calls allow you to create custom operators for user-defined data types. For example, if we create a `Matrix` type and define a method `times(other: Matrix)`, we can write the following snippet to multiply two matrices:
 
 ```
-M1 = matrix(...)
-M2 = matrix(...)
-Result = M1 times M2
+m1 = Matrix(...)
+m2 = Matrix(...)
+result = m1 times m2
 ```
 
 ## Control Structures
@@ -136,9 +133,9 @@ for VAR in ITERABLE
 end
 ```
 
-The `ITERABLE` may be a range, list, string, or any other object with an `iterator()` method that returns an object of type `iterator`. The iterator's `hasNext()` method is called at the beginning of each iteration, and if returns true, it's `next()` method is called and assigned to `VAR`.
+The `ITERABLE` may be a range, list, string, or any other object with an `iterator()` method that returns an object of type `Iterator`. The iterator's `has_next()` method is called at the beginning of each iteration, and if returns true, it's `next()` method is called and assigned to `VAR`.
 
-To make a simple counting loop, you can take advantage of `int`'s built-in `to` method to construct a `range` object:
+To make a simple counting loop, you can take advantage of `Integer`'s built-in `to` method to construct a `Range` object:
 
 ```
 for i in 0 to 10
