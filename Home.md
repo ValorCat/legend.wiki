@@ -4,29 +4,24 @@ This page acts as a one-stop syntax reference for Legend users. The standard lib
 1. [Data Types](#data-types)
 2. [Variables](#variables)
 3. [Operations](#operations)
-4. [Function Calls](#function-calls)
+4. [Functions](#functions)
 5. [Control Structures](#control-structures)
 
 ## Data Types
-There are six basic types:
+There are several built-in types:
 
 | Type | Description | Examples |
 | ---- | ----------- | -------- |
 | `Boolean`  | True and false | `true` and `false` |
-| `Function` | Functions | (see [Function Calls](#function-calls) below) |
-| `Integer`  | Integer numbers | 5, -10, 0 |
-| `Real`     | Real numbers | 2.3, -10.0, 0.0 |
-| `String`   | Text | 'hello there', 'x', '' |
+| `Function` | Functions | (see [Functions](#functions) below) |
+| `Integer`  | Integer numbers | `5`, `-10`, `0` |
+| `List`     | Lists of values | `List(1, 2, 3)` |
+| `Range`    | Number ranges | `1 to 10`, `-10 to -30` |
+| `Real`     | Real numbers | `2.3`, `-10.0`, `0.0` |
+| `String`   | Text | `'hello there'`, `'x'`, `''` |
 | `Type`     | Data types | `Boolean`, `Function`, etc. |
 
-Two other built-in types that come in handy include:
-
-| Type   | Examples |
-| ------ | -------- |
-| `List`  | `List(1, 2, 3)` |
-| `Range` | `Range(0, 10)`, `0 to 10` |
-
-You can also use the special value `null`, which does not belong to any other type. You can use `null` to represent the absence of a value.
+You can also use the special value `null`, which does not belong to a type. You can use `null` to represent the absence of a value.
 
 ### User-Defined Types
 User-defined types are currently limited to basic containers, like C-style structs. Type checking and custom methods will eventually be implemented. For now, the following is possible:
@@ -35,7 +30,7 @@ User-defined types are currently limited to basic containers, like C-style struc
 Person = Type(name, age)
 person1 = Person('Alice', 23)
 person2 = Person('Bob', 36)
-person1.name.show()  # prints Alice
+person1.name.show()  ~ prints Alice
 ```
 
 ## Variables
@@ -50,9 +45,9 @@ A variable name can be any combination of letters, digits, and underscores, exce
 * `PascalCase` for types (e.g. `Integer`, `String`)
 * `snake_case` for everything else
 
-<sup>1 </sup>**Keywords:** There are 10 universal keywords that cannot be used as variable names:
+<sup>1 </sup>**Keywords:** There are 12 universal keywords that cannot be used as variable names:
 
-* `else`, `elsif`, `end`, `false`, `for`, `if`, `null`, `repeat,` `true`, and `while`
+* `def`, `else`, `elsif`, `end`, `false`, `for`, `if`, `null`, `repeat,` `return`, `true`, and `while`
 
 More keywords may be added in the future. Note that there are other keywords, called context keywords, that can be used in certain situations but do not restrict possible variable names.
 
@@ -71,14 +66,25 @@ Listed from highest to lowest precedence:
 
 <sup>1 </sup>**Inline assignment:** The inline assignment operator lets you perform assignment within another expression, just like how normal assignment works in many C-style languages. In Legend, a normal `=` inside an expression constitutes a parsing error to ensure that new users do not accidentally attempt to use `=` in place of `==`.
 
-## Function Calls
+## Functions
+You can create a function with the 'def' keyword, which is short for 'define'.
+
+```
+def add(a, b)
+   return a + b
+end
+```
+
+The `return` keyword passes a value back to the function's caller. You can also use `return` outside of a function to immediately end the program.
+
+### Calling Functions
 You can invoke a function using the following syntax:
 
 | Syntax | Name | Description |
 | ------ | ---- | ----------- |
 | `function(args...)` | Function call | Calls `function` and passes in arguments `args`. |
 
-You can invoke a method of an object using the following three syntaxes:
+You can invoke a method of an object using any of the following three forms:
 
 | Syntax | Name | Description |
 | ------ | ---- | ----------- |
@@ -93,6 +99,15 @@ m1 = Matrix(...)
 m2 = Matrix(...)
 result = m1 times m2
 ```
+
+### Parameter Bounding
+When you define a function with parameters, you can choose to add bounds to some or all of the parameters. If someone later attempts to call the function with arguments that fall outside of the bounds you set, an error will be raised. There are currently 3 types of bounds:
+
+| Bound | Example | Description |
+| ----- | ------- | ----------- |
+| Type     | `def add(x: Integer, y: Integer)` | Raises error if `x` or `y` is not an integer |
+| Range    | `def rotate(degrees: 0 to 360)`   | Raises an error if `degrees` is not between 0 and 360 |
+| Function | `def read(input: is_valid)`       | Raises an error if `is_valid(input)` returns `false` |
 
 ## Control Structures
 There are currently 4 control structures. Blocks are denoted by an opening line break and a closing `end` statement. Note that variable scopes are not restricted by block; that is, variables defined within a control structure will continue to exist after the structure completes.
