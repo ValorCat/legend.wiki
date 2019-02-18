@@ -67,7 +67,7 @@ Listed from highest to lowest precedence:
 <sup>1 </sup>**Inline assignment:** The inline assignment operator lets you perform assignment within another expression, just like how normal assignment works in many C-style languages. In Legend, a normal `=` inside an expression constitutes a parsing error to ensure that new users do not accidentally attempt to use `=` in place of `==`.
 
 ## Functions
-You can create a function with the 'def' keyword, which is short for 'define'.
+You can create a function with the `def` keyword, which is short for 'define'.
 
 ```
 def add(a, b)
