@@ -45,26 +45,29 @@ A variable name can be any combination of letters, digits, and underscores, exce
 * `PascalCase` for types (e.g. `Integer`, `String`)
 * `snake_case` for everything else
 
-<sup>1 </sup>**Keywords:** There are 12 universal keywords that cannot be used as variable names:
+<sup>1 </sup>**Keywords:** There are 16 universal keywords that cannot be used as variable names:
 
-* `def`, `else`, `elsif`, `end`, `false`, `for`, `if`, `null`, `repeat,` `return`, `true`, and `while`
+* `and`, `def`, `else`, `elsif`, `end`, `false`, `for`, `if`, `null`, `or`, `nor`, `not`, `repeat,` `return`, `true`, and `while`
 
 More keywords may be added in the future. Note that there are other keywords, called context keywords, that can be used in certain situations but do not restrict possible variable names.
 
 ## Operations
 Listed from highest to lowest precedence:
 
-| Level | Operator | Description |
-| ----- | -------- | ----------- |
-| 1.    | `.`      | Retrieve an object's attribute |
-| 2.    | `^`      | Exponentiation |
-| 3.    | `*` `/`  | Multiplication and division |
-| 4.    | `+` `-`  | Addition and subtraction |
-| 5.    | `<` `<=` `>` `>=` | Relative comparisons |
-| 6.    | `==` `!=` | Equality and inequality |
-| 7.    | `:=`     | Inline assignment<sup>1</sup> |
+| Level | Operator | Description | Example |
+| ----- | -------- | ----------- | ------- |
+| 1.    | `.`      | Get object attribute | `person.name` |
+| 2.    | `#`      | Get length | `#list` |
+| 3.    | `not`    | Negation | `not x` |
+| 4.    | `^`      | Exponentiation | |
+| 5.    | `*` `/` `%` | Multiplication, division, modulo | |
+| 6.    | `+` `-`  | Addition and subtraction | |
+| 7.    | `==` `!=` `<` `<=` `>` `>=` | Comparison | |
+| 8.    | `and` `or` `nor` | Logical operation | |
+| 9.    | `::`     | Concatenation | `show('Hello, ' :: name)` |
+| 10.   | `:=`     | Inline assignment<sup>*</sup> | `if x := 0` |
 
-<sup>1 </sup>**Inline assignment:** The inline assignment operator lets you perform assignment within another expression, just like how normal assignment works in many C-style languages. In Legend, a normal `=` inside an expression constitutes a parsing error to ensure that new users do not accidentally attempt to use `=` in place of `==`.
+**<sup>*</sup>Inline assignment:** The inline assignment operator lets you perform assignment within another expression, just like how normal assignment works in many C-style languages. In Legend, a normal `=` inside an expression constitutes a parsing error to ensure that new users do not accidentally attempt to use `=` in place of `==`.
 
 ## Functions
 You can create a function with the `def` keyword, which is short for 'define'.
