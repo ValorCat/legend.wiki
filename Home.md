@@ -19,7 +19,7 @@ There are several built-in types:
 | `Range`    | Number ranges | `1 to 10`, `-10 to -30` |
 | `Real`     | Real numbers | `2.3`, `-10.0`, `0.0` |
 | `String`   | Text | `'hello there'`, `'x'`, `''` |
-| `Type`     | Data types | `Boolean`, `Function`, etc. |
+| `Type`     | Data types | `List`, `Integer?` |
 
 You can also use the special value `null`, which does not belong to a type. You can use `null` to represent the absence of a value.
 
@@ -111,6 +111,17 @@ When you define a function with parameters, you can choose to add bounds to some
 | Type     | `def add(x: Integer, y: Integer)` | Raises error if `x` or `y` is not an integer |
 | Range    | `def rotate(degrees: 0 to 360)`   | Raises an error if `degrees` is not between 0 and 360 |
 | Function | `def read(input: is_valid)`       | Raises an error if `is_valid(input)` returns `false` |
+
+#### Type Bounds and Null
+Because `null` is not considered to belong to any basic type, adding a type bound to a parameter will prohibit users from passing in `null` as an argument. If you want to permit `null`, you can use a **nullable type**. A nullable type is a type name followed by `?`, as shown below:
+
+```
+def alert_if_null(x: String?)
+    if x == null
+        show('Value is null')
+    end
+end
+```
 
 ## Control Structures
 There are currently 4 control structures. Blocks are denoted by an opening line break and a closing `end` statement. Note that variable scopes are not restricted by block; that is, variables defined within a control structure will continue to exist after the structure completes.
