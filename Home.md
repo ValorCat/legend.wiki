@@ -123,6 +123,17 @@ def alert_if_null(x: String?)
 end
 ```
 
+### Anonymous Functions
+Proper anonymous functions, or lambda functions, are expected in a future release. However, one simple form of anonymous function is available now. A function of the form:
+
+```
+def anon_func(x)
+    return x.some_attribute
+end
+```
+
+can be written anonymously as `_.some_attribute`.
+
 ## Control Structures
 There are currently 4 control structures. Blocks are denoted by an opening line break and a closing `end` statement. Note that variable scopes are not restricted by block; that is, variables defined within a control structure will continue to exist after the structure completes.
 
