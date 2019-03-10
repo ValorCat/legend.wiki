@@ -2,7 +2,8 @@
 
 ```
 <block>         ::= "" | <statement> | <statement> <block>
-<statement>     ::= <assign> | <for-loop> | <function-def> | <if-block> | <repeat-loop> | <return> | <while-loop>
+<statement>     ::= <assign> | <for-loop> | <function-def> | <if-block> | <repeat-loop>
+                  | <return> | <while-loop>
 
 ~ statements
 <assign>        ::= <ident> "=" <expression> "\n"
