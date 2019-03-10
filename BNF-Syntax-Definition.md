@@ -1,4 +1,4 @@
-[Backus-Naur form](https://en.wikipedia.org/wiki/Backus–Naur_form) is a commonly used notation for describing the syntax of a programming language. Below is the complete syntax of Legend in extended BNF, ignoring whitespace and comments.
+[Backus-Naur form](https://en.wikipedia.org/wiki/Backus–Naur_form) is a commonly used notation for describing the syntax of a programming language. Below is the complete syntax of Legend in BNF, ignoring whitespace and comments.
 
 ```
 <block>         ::= "" | <statement> | <statement> <block>
