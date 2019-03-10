@@ -5,7 +5,7 @@
 <statement>     ::= <assign> | <for-loop> | <function-def> | <if-block> | <repeat-loop>
                   | <return> | <while-loop>
 
-~ statements
+// STATEMENTS
 <assign>        ::= <ident> "=" <expression> "\n"
 <end>           ::= "end" "\n"
 <for-loop>      ::= "for" <ident> "in" <expression> "\n" <block> <end>
@@ -18,7 +18,7 @@
 <return>        ::= "return" | "return" <expression>
 <while-loop>    ::= "while" <expression> "\n" <block> <end>
 
-~ expressions
+// EXPRESSIONS
 <expression>    ::= <value>
                   | <expression> <right-oper>
                   | <left-oper> <expression>
@@ -37,7 +37,7 @@
 <comma-list>    ::= "" | <expression> | <expression> "," <comma-list> | <mapping>
 <mapping>       ::= "" | <ident> ":" <expression> | <ident> ":" <expression> "," <mapping>
 
-~ values
+// VALUES
 <value>         ::= <ident> | <integer> | <real> | <string>
 <integer>       ::= <digit> | <digit> <integer>
 <real>          ::= <integer> "." <integer>
