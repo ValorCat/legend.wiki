@@ -1,9 +1,9 @@
-[Backus-Naur form](https://en.wikipedia.org/wiki/Backus–Naur_form) is a commonly used notation for describing the syntax of a programming language. Below is the complete syntax of Legend in BNF, ignoring whitespace and comments.
+[Backus-Naur form](https://en.wikipedia.org/wiki/Backus–Naur_form) is a commonly used notation for describing the syntax of a programming language. Below is the syntax of Legend in BNF, ignoring whitespace and comments.
 
 ```
 <block>         ::= "" | <statement> | <statement> <block>
-<statement>     ::= <assign> | <for-loop> | <function-def> | <if-block> | <repeat-loop>
-                  | <return> | <while-loop>
+<statement>     ::= <assign> | <for-loop> | <function-def> | <if-block> | <print-string>
+                  | <repeat-loop> | <return> | <while-loop>
 
 // STATEMENTS
 <assign>        ::= <ident> "=" <expression> "\n"
@@ -14,6 +14,7 @@
 <if-clause>     ::= "if" <expression> "\n" <block>
 <elsif-clause>  ::= "" | "elsif" <expression> "\n" <block> | <elsif-clause> <elsif-clause>
 <else-clause>   ::= "" | "else" "\n" <block>
+<print-string>  ::= "\"" <any> "\""
 <repeat-loop>   ::= "repeat" "\n" <block> <end>
 <return>        ::= "return" | "return" <expression>
 <while-loop>    ::= "while" <expression> "\n" <block> <end>
@@ -24,6 +25,7 @@
                   | <left-oper> <expression>
                   | <expression> <binary-oper> <expression>
                   | <function-call>
+                  | <index-access>
 <right-oper>    ::= "?"
 <left-oper>     ::= "#" | "not"
 <binary-oper>   ::= "." | "^" | "*" | "/" | "%" | "+" | "-"
@@ -34,6 +36,7 @@
 <simple-call>   ::= <expression> "(" <comma-list> ")"
 <unary-call>    ::= <expression> <ident>
 <binary-call>   ::= <expression> <ident> <expression>
+<index-access>  ::= <expression> "[" <expression> "]"
 <comma-list>    ::= "" | <expression> | <expression> "," <comma-list> | <mapping>
 <mapping>       ::= "" | <ident> ":" <expression> | <ident> ":" <expression> "," <mapping>
 
