@@ -47,7 +47,7 @@ A variable name can be any combination of letters, digits, and underscores, exce
 
 <sup>1 </sup>**Keywords:** There are 16 universal keywords that cannot be used as variable names:
 
-* `and`, `def`, `else`, `elsif`, `end`, `false`, `for`, `if`, `null`, `or`, `nor`, `not`, `repeat,` `return`, `true`, and `while`
+* `and`, `def`, `else`, `end`, `false`, `for`, `if`, `null`, `or`, `nor`, `not`, `repeat,` `return`, `true`, and `while`
 
 More keywords may be added in the future. Note that there are other keywords, called context keywords, that can be used in certain situations but do not restrict possible variable names.
 
@@ -156,7 +156,7 @@ There are currently 4 control structures. Blocks are denoted by an opening line 
 ```
 if EXPRESSION
     BODY
-elsif EXPRESSION
+else if EXPRESSION
     BODY
 else
     BODY
