@@ -129,6 +129,7 @@ print(seniors)
 
 ## Data Types
 There are currently seven built-in types:
+
 | Type | Examples |
 | ---- | -------- |
 | Boolean | `true` and `false` |
